@@ -177,8 +177,9 @@ export async function runTurn({ user, token, text, emit = () => {} }) {
     }
     if (preview) {
       s.pending = preview.confirmation_id;
-      answer = `${answer.trim()}\n\n${previewText(preview)}`.trim();
-    }
+      // Code writes the preview; drop the model's own copy of it.
+      const note = /₹|preview|total/i.test(answer) ? '' : answer.trim();
+      answer = `${note}\n\n${previewText(preview)}`.trim();    }
     return finish(answer || 'I could not finish that. Could you say it another way?');
   } finally {
     await mcp.close();
