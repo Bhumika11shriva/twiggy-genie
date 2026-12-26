@@ -78,7 +78,7 @@ async function callLlm(messages, tools, usage) {
     const error = await res.text();
     const wait = retryDelay(res, error);
     // A wait above a minute means a daily limit: fail now instead of hanging.
-    if ((res.status === 429 || res.status >= 500) && attempt < 6 && wait <= 60) {
+    if ((res.status === 429 ||     if ((res.status === 429 || res.status >= 500 || error.includes('tool_use_failed')) && attempt < 6 && wait <= 60) { < 6 && wait <= 60) {
       await new Promise((r) => setTimeout(r, (wait + 1) * 1000));
       continue;
     }
